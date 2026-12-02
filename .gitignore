@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Generated vector indexes
+faiss_index/
+data/faiss_index/
+
+# IDE
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store

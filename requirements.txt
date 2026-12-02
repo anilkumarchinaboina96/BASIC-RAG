@@ -1,0 +1,15 @@
+python-dotenv
+
+langchain
+langchain-core
+langchain-community
+
+#llm providers
+langchain-groq
+langchain-text-splitters
+
+#vector stores
+faiss-cpu
+
+# web app
+streamlit
