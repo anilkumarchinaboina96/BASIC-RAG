@@ -1,98 +1,199 @@
-""" Evaluation functions for the HR assistant. """
+"""Create a LangSmith dataset and evaluate the HR assistant with a Groq judge."""
 
-from langsmith.run_helpers import LOGGER
+import logging
+from typing import Any
 
-from langchain_openai import ChatOpenAI
-from langsmith import LangSmithTracer, Client
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_groq import ChatGroq
+from langsmith import Client
+from langsmith.schemas import Example, Run
+from pydantic import BaseModel, Field
+
 from hr_assistant import config
-from hr_assistant.gateway import PRIMARY_PROVIDER
-from hr_assistant.pipeline import build_hr_assistant, ask
-from hr_assistant.logger import get_logger
-from hr_assistant.vector_store import get_vector_store, load_vector_store
+from hr_assistant.pipeline import ask_hr_assistant, build_hr_assistant
+from hr_assistant.vector_store import get_retriever, load_vector_store
 
-from openeval.llm import create_llm_as_judge
-from openevals.prompts import correctness_prompt, helpfulness_prompt, harmlessness_prompt,RAG_GROUNDEDNESS_PROMPT, RAG_FAIRNESS_PROMPT, RAG_RELEVANCE_PROMPT, RAG_SAFETY_PROMPT
-
-
-LOGGER = get_logger(__name__)
+LOGGER = logging.getLogger(__name__)
 
 DATASET_NAME = "hr_assistant_evaluation"
 
 TEST_CASES = [
     {
-        "question": "What is the company's policy on remote work?",
-        "expected_answer": "The company's policy allows employees to work remotely up to two days per week, with manager approval.",
+        "question": "What are the expectations for employees approved to work remotely?",
+        "expected_answer": "They must remain reachable during core hours and attend required meetings. Remote work does not change leave, overtime, or attendance obligations.",
     },
     {
-        "question": "How many vacation days do employees get per year?",
-        "expected_answer": "Employees are entitled to 15 vacation days per year.",
+        "question": "How many days of annual leave do full-time employees receive?",
+        "expected_answer": "Full-time employees receive 20 days of paid annual leave per calendar year, accrued monthly. Up to five unused days may be carried forward with manager approval.",
     },
     {
-        "question": "What is the procedure for reporting harassment in the workplace?",
-        "expected_answer": "Employees should report harassment to their HR representative or use the anonymous reporting hotline.",
+        "question": "How can employees report suspected misconduct?",
+        "expected_answer": "Employees may report suspected misconduct to their manager, Human Resources, or the confidential ethics hotline. Retaliation against good-faith reporters is prohibited.",
     },
     {
-        "question": "What is the company's policy on maternity leave?",
-        "expected_answer": "The company provides 12 weeks of paid maternity leave for eligible employees.",
+        "question": "How much paid parental leave do primary and secondary caregivers receive?",
+        "expected_answer": "Primary caregivers receive 16 weeks of paid parental leave, and secondary caregivers receive four weeks. Leave generally must be used within 12 months of the birth or adoption.",
     },
     {
-        "question": "How does the company handle performance reviews?",
-        "expected_answer": "Performance reviews are conducted annually, with feedback provided by managers and peers.",
+        "question": "When do formal performance reviews take place?",
+        "expected_answer": "Formal reviews take place twice per year: a mid-year check-in in July and an annual review in December.",
     },
 ]
 
-
-JUDEGE_MODEL_NAME = "gpt-4o"
-
-#MAKING A JUDEGE LLM
-
-judge_llm = create_llm_as_judge(model_name=JUDEGE_MODEL_NAME)
+JUDGE_MODEL_NAME = config.LLM_MODEL_NAME
 
 def _get_judge_llm():
-    """Get the judge LLM."""
-    headers = createHeaders(api_key=config.PORTKEY_API_KEY)
-    return ChatOpenAI(
-        api_key = 'portkey',
-        base_url = PORTERKEY_GATEWAY_URL,
-        model = LLM_MODEL_NAME,
-        default_headers = headers,
+    """Create the judge using the same Groq credentials and model as the app."""
+    config.check_api_keys()
+    return ChatGroq(
+        model=JUDGE_MODEL_NAME,
+        api_key=config.GROQ_API_KEY,
+        temperature=0,
     )
 
+
+class JudgeResult(BaseModel):
+    score: int = Field(
+        ge=0,
+        le=100,
+        description="A percentage score from 0 (not met) to 100 (fully met).",
+    )
+    reasoning: str = Field(description="Brief explanation for the score.")
+
+
 def _ensure_dataset(client: Client):
-    """Create the langsmith dataset if it doesn't exist  """
-    if client.has_dataset(dataset_name=DATASET_NAME ):
-        LOGGER.info("Dataset '%s' already exists, resuing it", DATASET_NAME,len(TEST_CASES))
+    """Create the LangSmith dataset if it does not exist."""
+    if client.has_dataset(dataset_name=DATASET_NAME):
+        LOGGER.info("Dataset '%s' already exists; reusing it", DATASET_NAME)
         return client.read_dataset(dataset_name=DATASET_NAME)
 
-    LOGGER.info("Create data set '%s' with %d example(s)", DATASET_NAME)
+    LOGGER.info("Creating dataset '%s' with %d examples", DATASET_NAME, len(TEST_CASES))
     dataset = client.create_dataset(dataset_name=DATASET_NAME)
     client.create_examples(
         dataset_id=dataset.id,
         examples=[
-            {"inputs":{"question": case["question"]},"outputs":{"answer": case["answer"]}}
+            {
+                "inputs": {"question": case["question"]},
+                "outputs": {"answer": case["expected_answer"]},
+            }
             for case in TEST_CASES
-        ]
-
+        ],
     )
     return dataset
 
+
+def _required_text(values: dict[str, Any] | None, key: str, source: str) -> str:
+    value = values.get(key) if values is not None else None
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{source} must contain a non-empty '{key}' value")
+    return value
+
+
 def run_evaluation():
-    """Upload the dataset (if needed) """
-    Client = Client()
-    dataset = _ensure_dataset(Client)
+    """Run correctness and groundedness evaluations and return LangSmith results."""
+    client = Client()
+    dataset = _ensure_dataset(client)
 
-    agnet = build_hr_assistant()
+    agent = build_hr_assistant()
     retriever = get_retriever(load_vector_store())
+    judge = _get_judge_llm().with_structured_output(JudgeResult)
 
-    def target(input:dict) -> dict:
-        """ Run one test question through the real agent """
-        answer = ask(agent, input[question])
-        chunks = retriever.invoke(inputs["question"])
+    def target(inputs: dict[str, Any]) -> dict[str, str]:
+        """Run one test question through the assistant and retrieve its context."""
+        question = _required_text(inputs, "question", "Evaluation inputs")
+        answer = ask_hr_assistant(agent, question)
+        chunks = retriever.invoke(question)
         context = "\n\n".join(chunk.page_content for chunk in chunks)
-        return {"answer":answer, "context":context}
+        return {"answer": answer, "context": context}
 
-    correctness_evaluator = create_llm_as_judge(
-        prompt = correctness_prompt,
-        feedback_key = "correctness",
-        
+    def correctness_evaluator(run: Run, example: Example) -> dict[str, Any]:
+        """Score whether the answer correctly addresses the reference answer."""
+        inputs = example.inputs or {}
+        outputs = run.outputs or {}
+        question = _required_text(inputs, "question", "Dataset inputs")
+        expected_answer = _required_text(example.outputs, "answer", "Dataset outputs")
+        answer = _required_text(outputs, "answer", "Assistant outputs")
+        result = judge.invoke(
+            [
+                SystemMessage(
+                    content=(
+                        "Evaluate whether the assistant answer is factually correct "
+                        "and sufficiently answers the question, using the reference "
+                        "answer as the expected facts. Return an integer percentage "
+                        "from 0 to 100: 100 means all key facts are correct and the "
+                        "question is fully answered; 0 means the answer is irrelevant "
+                        "or wholly incorrect. Give partial credit in proportion to "
+                        "the correct requested facts, and penalize contradictions."
+                    )
+                ),
+                HumanMessage(
+                    content=(
+                        f"Question: {question}\n"
+                        f"Reference answer: {expected_answer}\n"
+                        f"Assistant answer: {answer}"
+                    )
+                ),
+            ]
+        )
+        print(
+            f"[correctness] {question}\n"
+            f"Score: {result.score}% | {result.reasoning}",
+            flush=True,
+        )
+        return {
+            "key": "correctness",
+            "score": result.score,
+            "comment": result.reasoning,
+        }
+
+    def groundedness_evaluator(run: Run, example: Example) -> dict[str, Any]:
+        """Score whether the answer is supported by retrieved policy context."""
+        inputs = example.inputs or {}
+        outputs = run.outputs or {}
+        question = _required_text(inputs, "question", "Dataset inputs")
+        answer = _required_text(outputs, "answer", "Assistant outputs")
+        context = outputs.get("context")
+        if not isinstance(context, str):
+            raise ValueError("Assistant outputs must contain a 'context' string")
+        result = judge.invoke(
+            [
+                SystemMessage(
+                    content=(
+                        "Evaluate whether every factual claim in the assistant answer "
+                        "is supported by the supplied policy context. An answer that "
+                        "states it does not know is grounded when the context lacks "
+                        "the requested information. Return an integer percentage "
+                        "from 0 to 100: 100 means all factual claims are supported "
+                        "and 0 means none are supported or the answer contradicts "
+                        "the context. Give partial credit in proportion to the "
+                        "supported claims."
+                    )
+                ),
+                HumanMessage(
+                    content=(
+                        f"Question: {question}\n"
+                        f"Retrieved policy context:\n{context}\n"
+                        f"Assistant answer: {answer}"
+                    )
+                ),
+            ]
+        )
+        print(
+            f"[groundedness] {question}\n"
+            f"Score: {result.score}% | {result.reasoning}",
+            flush=True,
+        )
+        return {
+            "key": "groundedness",
+            "score": result.score,
+            "comment": result.reasoning,
+        }
+
+    LOGGER.info("Running evaluation against dataset '%s'", DATASET_NAME)
+    return client.evaluate(
+        target,
+        data=dataset,
+        evaluators=[correctness_evaluator, groundedness_evaluator],
+        experiment_prefix="hr-policy-eval",
+        description="HR policy assistant correctness and groundedness evaluation",
     )

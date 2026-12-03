@@ -82,6 +82,11 @@ JINA_API_KEY=your_jina_api_key_here
 python main.py
 ```
 
+LangChain calls are traced automatically when `LANGSMITH_TRACING=true`; the
+CLI waits for queued traces before exiting. If a LangSmith request returns
+`401 Invalid token`, replace `LANGSMITH_API_KEY` with a valid key for the
+configured endpoint and workspace.
+
 5. Run the Streamlit web interface:
 
 ```powershell
@@ -103,8 +108,22 @@ LANGSMITH_AGENT_ENVIRONMENT=local
 LANGSMITH_API_KEY=your_langsmith_api_key_here
 ```
 
-Use a key for the workspace that has agent addressing enabled and contains
-the `rag-agent` agent with a `local` environment.
+Use a valid LangSmith API key for the same workspace and region as the endpoint.
+`LANGSMITH_AGENT_ID` must be the stable ID of an agent registered in that
+workspace, and the agent must have a `local` environment. Do not also set
+`LANGSMITH_PROJECT`, `LANGCHAIN_PROJECT`, or `LANGCHAIN_SESSION` when using
+agent addressing.
+
+Run the policy evaluation with:
+
+```powershell
+python evaluate.py
+```
+
+The evaluation creates or reuses the `hr_assistant_evaluation` LangSmith
+dataset, then sends each assistant answer and its retrieved context to the
+configured Groq model for correctness and groundedness scoring. It requires
+`GROQ_API_KEY`, `JINA_API_KEY`, and `LANGSMITH_API_KEY` in the project `.env`.
 
 ## Running the Application
 

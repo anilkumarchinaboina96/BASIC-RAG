@@ -2,6 +2,8 @@
 
 import sys
 
+from langchain_core.tracers.langchain import wait_for_all_tracers
+
 from hr_assistant.pipeline import ask_hr_assistant, build_hr_assistant
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -33,4 +35,7 @@ def main():
         print(f"HR Assistant: {answer}")
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        wait_for_all_tracers()
