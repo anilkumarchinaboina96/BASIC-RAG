@@ -1,0 +1,434 @@
+[
+  {
+    "id": "HR-001",
+    "question": "What are the standard workweek and core business hours?",
+    "expected_answer": "The standard workweek is 40 hours, Monday through Friday. Core hours are 10:00 AM to 4:00 PM local time.",
+    "sources": [
+      "data/hr_policy_001_attendance.txt"
+    ],
+    "answer": "The standard workweek is **40 hours, Monday through Friday**.  \nCore business hours are **10:00 AM to 4:00 PM local time**.",
+    "retrieved_contexts": [
+      "Standard Working Hours: The standard workweek is 40 hours, Monday through Friday. Core business",
+      "Core business hours are 10:00 AM to 4:00 PM local time. Employees may work flexible hours outside",
+      "hours outside core hours with manager approval.",
+      "Remote Work: Employees approved for remote work must remain reachable during core hours and attend",
+      "Breaks: Employees are entitled to a 60-minute unpaid lunch break and two 15-minute paid rest breaks"
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.9976706396584608,
+        "score_percent": 99.77,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.99999999995,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 0.67,
+        "score_percent": 67.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  },
+  {
+    "id": "HR-002",
+    "question": "Can I work flexible hours outside core hours?",
+    "expected_answer": "Yes, with manager approval.",
+    "sources": [
+      "data/hr_policy_001_attendance.txt"
+    ],
+    "answer": "Yes. Employees may work flexible hours outside the core business hours (10:00 AM–4:00 PM) with manager approval.",
+    "retrieved_contexts": [
+      "Core business hours are 10:00 AM to 4:00 PM local time. Employees may work flexible hours outside",
+      "hours outside core hours with manager approval.",
+      "Standard Working Hours: The standard workweek is 40 hours, Monday through Friday. Core business",
+      "Remote Work: Employees approved for remote work must remain reachable during core hours and attend",
+      "outside employment, consulting, or business activities that may conflict with their"
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 0.6666666666666666,
+        "score_percent": 66.67,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.9634550268478055,
+        "score_percent": 96.35,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.99999999995,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 0.0,
+        "score_percent": 0.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  },
+  {
+    "id": "HR-003",
+    "question": "What breaks do I get per workday?",
+    "expected_answer": "One 60-minute unpaid lunch break and two 15-minute paid rest breaks.",
+    "sources": [
+      "data/hr_policy_001_attendance.txt"
+    ],
+    "answer": "You’re entitled to:\n\n- **One 60‑minute unpaid lunch break**  \n- **Two 15‑minute paid rest breaks** (one in the morning and one in the afternoon)",
+    "retrieved_contexts": [
+      "paid rest breaks per workday.",
+      "Breaks: Employees are entitled to a 60-minute unpaid lunch break and two 15-minute paid rest breaks",
+      "Casual Leave: Employees receive six days of casual leave per year. Casual leave should be requested",
+      "Standard Working Hours: The standard workweek is 40 hours, Monday through Friday. Core business",
+      "Sick Leave: Employees receive 12 days of paid sick leave per year. A medical certificate may be"
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 0.5,
+        "score_percent": 50.0,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.8924461409797552,
+        "score_percent": 89.24,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.49999999995,
+        "score_percent": 50.0,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 0.67,
+        "score_percent": 67.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  },
+  {
+    "id": "HR-004",
+    "question": "How do I record attendance and when must I fix a missed punch?",
+    "expected_answer": "Record attendance daily in the HR system and correct missed punches within three business days.",
+    "sources": [
+      "data/hr_policy_001_attendance.txt"
+    ],
+    "answer": "Employees must record their attendance in the HR system every day.  \nIf a punch is missed, it must be corrected within **three business days**.",
+    "retrieved_contexts": [
+      "Attendance Recording: Employees must record attendance in the HR system daily. Missed punches must",
+      "Missed punches must be corrected within three business days.",
+      "or attendance obligations.",
+      "with the reporting manager. Repeated attendance issues may lead to performance management action.",
+      "Purpose: This policy defines attendance expectations, working hours, breaks, and leave recording"
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.8916399092131172,
+        "score_percent": 89.16,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.99999999995,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  },
+  {
+    "id": "HR-005",
+    "question": "What can happen if I arrive late four times in a month?",
+    "expected_answer": "More than three late arrivals in a month may require a discussion with your reporting manager. Repeated issues may lead to performance management action.",
+    "sources": [
+      "data/hr_policy_001_attendance.txt"
+    ],
+    "answer": "If you arrive late four times in a month, it may trigger a discussion with your manager or HR regarding your attendance. This can lead to formal disciplinary action if the late arrivals are not addressed.",
+    "retrieved_contexts": [
+      "Late Arrival: More than three late arrivals in a month may require a discussion with the reporting",
+      "or attendance obligations.",
+      "Missed punches must be corrected within three business days.",
+      "year, accrued monthly. Unused annual leave may be carried forward up to five days, subject to",
+      "Unapproved Absence: Failure to report to work without approval for three consecutive days may be"
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 0.5,
+        "score_percent": 50.0,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.9936692596978207,
+        "score_percent": 99.37,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.9999999999,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 0.5,
+        "score_percent": 50.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 0.0,
+        "score_percent": 0.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  },
+  {
+    "id": "HR-006",
+    "question": "What are my attendance responsibilities when approved for remote work?",
+    "expected_answer": "Stay reachable during core hours and attend required meetings. Leave, overtime, and attendance obligations still apply.",
+    "sources": [
+      "data/hr_policy_001_attendance.txt"
+    ],
+    "answer": "When you’re approved for remote work, you still need to:\n\n- **Be reachable during the company’s core hours** (the same hours you would be in the office).\n- **Attend all required meetings** scheduled during those core hours.\n- **Maintain the same attendance, leave, and overtime obligations** as if you were working onsite—remote work does not alter those responsibilities.",
+    "retrieved_contexts": [
+      "Remote Work: Employees approved for remote work must remain reachable during core hours and attend",
+      "hours and attend required meetings. Remote work does not change leave, overtime, or attendance",
+      "or attendance obligations.",
+      "HR POLICY 001: ATTENDANCE AND WORKING HOURS",
+      "Purpose: This policy defines attendance expectations, working hours, breaks, and leave recording"
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 0.75,
+        "score_percent": 75.0,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.9145070177956361,
+        "score_percent": 91.45,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.8666666666377778,
+        "score_percent": 86.67,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  },
+  {
+    "id": "HR-007",
+    "question": "Do non-exempt employees need approval before working overtime?",
+    "expected_answer": "Yes. Prior approval is required, and approved overtime is compensated according to applicable law and company compensation rules.",
+    "sources": [
+      "data/hr_policy_001_attendance.txt"
+    ],
+    "answer": "Yes. Non‑exempt employees must obtain prior approval before working overtime.",
+    "retrieved_contexts": [
+      "Overtime: Non-exempt employees must obtain prior approval before working overtime. Approved",
+      "Outside Employment: Employees must obtain written approval before engaging in outside employment,",
+      "hours outside core hours with manager approval.",
+      "outside the company without authorization.",
+      "employees unless a separate agreement applies."
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 0.5,
+        "score_percent": 50.0,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.9754736065669141,
+        "score_percent": 97.55,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.8333333332916666,
+        "score_percent": 83.33,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 0.5,
+        "score_percent": 50.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 0.0,
+        "score_percent": 0.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  },
+  {
+    "id": "HR-008",
+    "question": "How much paid annual leave do full-time employees earn, and how does it accrue?",
+    "expected_answer": "20 days per calendar year, accrued monthly.",
+    "sources": [
+      "data/hr_policy_002_leave.txt"
+    ],
+    "answer": "Full‑time employees earn **20 days of paid annual leave per calendar year**.  \nThe leave accrues **monthly** throughout the year, and any unused days may be carried forward up to **five days** (subject to policy limits).",
+    "retrieved_contexts": [
+      "Annual Leave: Full-time employees receive 20 days of paid annual leave per calendar year, accrued",
+      "Casual Leave: Employees receive six days of casual leave per year. Casual leave should be requested",
+      "Sick Leave: Employees receive 12 days of paid sick leave per year. A medical certificate may be",
+      "year, accrued monthly. Unused annual leave may be carried forward up to five days, subject to",
+      "an immediate family member. Additional unpaid leave may be approved by Human Resources."
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 0.3333333333333333,
+        "score_percent": 33.33,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.8989062096396983,
+        "score_percent": 89.89,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.7499999999625,
+        "score_percent": 75.0,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 0.0,
+        "score_percent": 0.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  },
+  {
+    "id": "HR-009",
+    "question": "Can I carry over eight unused annual leave days?",
+    "expected_answer": "The policy allows up to five unused annual leave days to carry forward, subject to manager approval.",
+    "sources": [
+      "data/hr_policy_002_leave.txt"
+    ],
+    "answer": "I’m sorry, but the policy allows unused annual leave to be carried forward **only up to five days**. Eight days cannot be carried over.",
+    "retrieved_contexts": [
+      "year, accrued monthly. Unused annual leave may be carried forward up to five days, subject to",
+      "Casual Leave: Employees receive six days of casual leave per year. Casual leave should be requested",
+      "Annual Leave: Full-time employees receive 20 days of paid annual leave per calendar year, accrued",
+      "be submitted at least seven business days in advance for planned leave.",
+      "Sick Leave: Employees receive 12 days of paid sick leave per year. A medical certificate may be"
+    ],
+    "scores": {
+      "faithfulness": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "answer_relevancy": {
+        "score": 0.909306705796678,
+        "score_percent": 90.93,
+        "status": "scored",
+        "reason": null
+      },
+      "context_precision": {
+        "score": 0.9999999999,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "context_recall": {
+        "score": 1.0,
+        "score_percent": 100.0,
+        "status": "scored",
+        "reason": null
+      },
+      "factual_correctness": {
+        "score": 0.8,
+        "score_percent": 80.0,
+        "status": "scored",
+        "reason": null
+      }
+    }
+  }
+]

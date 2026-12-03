@@ -1,0 +1,33 @@
+{
+  "experiment_id": "20261203T130355Z_70a53b62",
+  "status": "cancelled",
+  "started_at": "2026-12-03T13:03:55.653958Z",
+  "dataset_path": "evals\\datasets\\hr_policy.jsonl",
+  "dataset_sha256": "601d7ade3b68a8929f6969223dee6109f8d29ff4a9b6ab18679fe244ca00c571",
+  "question_count": 38,
+  "models": {
+    "answer_generation": "openai/gpt-oss-20b",
+    "ragas_judge": "openai/gpt-oss-20b",
+    "embeddings": "jina-embeddings-v2-base-en"
+  },
+  "packages": {
+    "ragas": "0.4.3",
+    "langchain": "1.5.2",
+    "langchain-community": "0.3.31",
+    "langchain-groq": "1.2.1",
+    "langsmith": "0.16.3"
+  },
+  "metrics": [
+    "faithfulness",
+    "answer_relevancy",
+    "context_precision",
+    "context_recall",
+    "factual_correctness"
+  ],
+  "duration_seconds": 1780.95,
+  "completed_question_count": 9,
+  "last_resumed_at": "2026-12-03T13:28:15.122416Z",
+  "resume_count": 2,
+  "finished_at": "2026-12-03T13:42:17.623512Z",
+  "cancellation_reason": "Stopped by user."
+}

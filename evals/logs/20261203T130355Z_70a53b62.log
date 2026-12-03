@@ -1,0 +1,20 @@
+2026-12-03 18:33:55,685 INFO Starting local RAGAS evaluation 20261203T130355Z_70a53b62 (38 questions)
+2026-12-03 18:35:58,820 INFO [1/38] HR-001 | faithfulness=100.00% | answer_relevancy=99.77% | context_precision=100.00% | context_recall=100.00% | factual_correctness=67.00%
+2026-12-03 18:38:34,861 INFO [2/38] HR-002 | faithfulness=66.67% | answer_relevancy=96.35% | context_precision=100.00% | context_recall=100.00% | factual_correctness=0.00%
+2026-12-03T13:09:34.465843+00:00 INFO Evaluation paused after 2 of 38 questions.
+2026-12-03 18:42:57,774 INFO Starting local RAGAS evaluation 20261203T130355Z_70a53b62 (38 questions)
+2026-12-03 18:42:57,774 INFO Resuming after 2 completed questions; 36 remain
+2026-12-03 18:44:43,016 INFO [3/38] HR-003 | faithfulness=50.00% | answer_relevancy=89.24% | context_precision=50.00% | context_recall=100.00% | factual_correctness=67.00%
+2026-12-03 18:46:39,751 INFO [4/38] HR-004 | faithfulness=100.00% | answer_relevancy=89.16% | context_precision=100.00% | context_recall=100.00% | factual_correctness=100.00%
+2026-12-03 18:49:14,996 INFO [5/38] HR-005 | faithfulness=50.00% | answer_relevancy=99.37% | context_precision=100.00% | context_recall=50.00% | factual_correctness=0.00%
+2026-12-03 18:51:22,461 INFO [6/38] HR-006 | faithfulness=75.00% | answer_relevancy=91.45% | context_precision=86.67% | context_recall=100.00% | factual_correctness=100.00%
+2026-12-03 18:52:57,417 ERROR Evaluation failed with InstructorRetryException; see the command traceback.
+2026-12-03 18:58:15,123 INFO Starting local RAGAS evaluation 20261203T130355Z_70a53b62 (38 questions)
+2026-12-03 18:58:15,123 INFO Resuming after 6 completed questions; 32 remain
+2026-12-03 18:59:14,670 INFO [7/38] HR-007 | faithfulness=50.00% | answer_relevancy=97.55% | context_precision=83.33% | context_recall=50.00% | factual_correctness=0.00%
+2026-12-03 19:01:03,471 WARNING RAGAS judge request was rate-limited; retrying in 3.0 seconds (1/4)
+2026-12-03 19:01:25,898 INFO [8/38] HR-008 | faithfulness=33.33% | answer_relevancy=89.89% | context_precision=75.00% | context_recall=100.00% | factual_correctness=0.00%
+2026-12-03 19:01:56,790 WARNING RAGAS judge request was rate-limited; retrying in 3.0 seconds (1/4)
+2026-12-03 19:02:03,904 WARNING RAGAS judge request was rate-limited; retrying in 3.0 seconds (1/4)
+2026-12-03 19:03:28,451 INFO [9/38] HR-009 | faithfulness=100.00% | answer_relevancy=90.93% | context_precision=100.00% | context_recall=100.00% | factual_correctness=80.00%
+2026-12-03 19:05:14,831 WARNING RAGAS judge request was rate-limited; retrying in 453.0 seconds (1/4)

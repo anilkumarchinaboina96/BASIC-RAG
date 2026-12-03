@@ -159,7 +159,9 @@ annotated policy sources; missing retrieved context or a non-finite RAGAS
 result is also reported as not applicable rather than assigned a score.
 Groq 429 rate limits are retried up to four times using the provider's suggested
 delay when available; persistently failed runs can be resumed.
-Generated experiment and log files are ignored by Git.
+Experiment results under `evals/experiments/` can be committed separately.
+Keep verbose execution logs under `evals/logs/` out of commits unless you
+intend to publish them.
 
 To continue a cancelled or failed run without repeating completed questions,
 use its experiment ID:
