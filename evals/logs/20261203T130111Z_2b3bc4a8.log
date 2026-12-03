@@ -1,0 +1,2 @@
+2026-12-03 18:31:11,250 INFO Starting local RAGAS evaluation 20261203T130111Z_2b3bc4a8 (38 questions)
+2026-12-03 18:31:56,952 ERROR Evaluation failed with RuntimeError; see the command traceback.
