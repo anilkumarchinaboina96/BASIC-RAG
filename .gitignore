@@ -16,6 +16,12 @@ venv/
 faiss_index/
 data/faiss_index/
 
+# Generated evaluation runs and logs
+/evals/experiments/*
+!/evals/experiments/.gitkeep
+/evals/logs/*
+!/evals/logs/.gitkeep
+
 # IDE
 .vscode/
 

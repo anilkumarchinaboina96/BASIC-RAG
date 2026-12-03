@@ -1,5 +1,10 @@
 """wire all the components together to create a pipeline for the RAG system"""
 
+from collections.abc import Callable
+
+from langchain_core.documents import Document
+from langsmith import traceable
+
 from hr_assistant import config
 from hr_assistant.agent import build_agent
 from hr_assistant.document_loader import load_documents
@@ -25,7 +30,20 @@ def build_vector_store_for_documents(documents):
     return build_vector_store(documents)
 
 
-def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
+@traceable(
+    name="build_hr_assistant",
+    run_type="chain",
+    tags=["hr-assistant"],
+    process_inputs=lambda inputs: {
+        "file_path": inputs.get("file_path", config.DATA_FILE_PATH)
+    },
+    process_outputs=lambda _: {"status": "ready"},
+)
+def build_hr_assistant(
+    file_path: str = config.DATA_FILE_PATH,
+    *,
+    on_retrieval: Callable[[list[Document]], None] | None = None,
+):
     """Build the HR assistant pipeline."""
     # Ensure API keys are set
     config.check_api_keys()
@@ -41,7 +59,7 @@ def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
     retriever = get_retriever(vector_store)
 
     # Create search tool
-    search_tool = create_search_tool(retriever)
+    search_tool = create_search_tool(retriever, on_retrieval=on_retrieval)
 
     # Build the agent
     agent = build_agent(llm, tools=[search_tool])
@@ -50,6 +68,12 @@ def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
 
 
 # asking the agent a question and getting the plain answer
+@traceable(
+    name="ask_hr_assistant",
+    run_type="chain",
+    tags=["hr-assistant"],
+    process_inputs=lambda inputs: {"question": inputs["question"]},
+)
 def ask_hr_assistant(agent, question: str) -> str:
     """Ask the HR assistant a question and get the answer."""
     response = agent.invoke({

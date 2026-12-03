@@ -2,7 +2,8 @@ python-dotenv
 
 langchain
 langchain-core
-langchain-community
+# RAGAS 0.4.3 imports the VertexAI classes from this legacy module path.
+langchain-community>=0.3.31,<0.4
 langsmith>=0.16.3
 
 #llm providers
@@ -14,3 +15,9 @@ faiss-cpu
 
 # web app
 streamlit
+
+# evaluation
+openai>=1.0.0
+ragas==0.4.3
+# Python <3.13 lacks the RLock API used by multiprocess>=0.70.16 at shutdown.
+multiprocess<0.70.16; python_version < "3.13"

@@ -14,7 +14,7 @@ def build_vector_store(documents):
 
     embedding_model = JinaEmbeddings(
         model_name=config.EMBEDDING_MODEL_NAME,
-        api_key=config.JINA_API_KEY,
+        jina_api_key=config.JINA_API_KEY,
     )
     vector_store = FAISS.from_documents(text_chunks, embedding_model)
 
@@ -30,7 +30,7 @@ def load_vector_store():
     if os.path.exists(config.VECTOR_STORE_PATH):
         embedding_model = JinaEmbeddings(
             model_name=config.EMBEDDING_MODEL_NAME,
-            api_key=config.JINA_API_KEY,
+            jina_api_key=config.JINA_API_KEY,
         )
         vector_store = FAISS.load_local(
             config.VECTOR_STORE_PATH,

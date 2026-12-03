@@ -25,6 +25,11 @@ A basic Retrieval-Augmented Generation (RAG) project for answering questions fro
 |   `-- vector_store.py
 |-- app.py                # Streamlit web interface
 |-- main.py               # Command-line demo entry point
+|-- ragas_evaluation.py   # Local RAGAS evaluation
+|-- evals/
+|   |-- datasets/         # Versioned evaluation questions
+|   |-- experiments/      # Per-run scores and metadata (generated)
+|   `-- logs/             # Per-run execution logs (generated)
 |-- requirements.txt
 `-- README.md
 ```
@@ -114,6 +119,10 @@ workspace, and the agent must have a `local` environment. Do not also set
 `LANGSMITH_PROJECT`, `LANGCHAIN_PROJECT`, or `LANGCHAIN_SESSION` when using
 agent addressing.
 
+The assistant construction and question-answer boundary have named
+`@traceable` spans. LangChain's agent, model, and tool runs are nested under
+the question-answer trace; the agent object is excluded from captured inputs.
+
 Run the policy evaluation with:
 
 ```powershell
@@ -124,6 +133,43 @@ The evaluation creates or reuses the `hr_assistant_evaluation` LangSmith
 dataset, then sends each assistant answer and its retrieved context to the
 configured Groq model for correctness and groundedness scoring. It requires
 `GROQ_API_KEY`, `JINA_API_KEY`, and `LANGSMITH_API_KEY` in the project `.env`.
+
+## Local RAGAS Evaluation
+
+Run the RAGAS evaluation over the versioned 38-question dataset:
+
+```powershell
+python ragas_evaluation.py
+```
+
+The test cases are stored in `evals/datasets/hr_policy.jsonl`, copied from the
+original policy evaluation data. Answer generation and RAGAS judging use the
+configured Groq model; answer relevancy uses the configured Jina embeddings.
+This run is local with respect to evaluation artifacts and LangSmith: tracing
+and RAGAS telemetry are disabled for the evaluation process, but model and
+embedding requests still go to Groq and Jina.
+
+Each run creates `evals/experiments/<run-id>/` with the dataset snapshot,
+per-question `results.json` and `results.csv`, aggregate `summary.json`, and
+`metadata.json`. Its log is saved under `evals/logs/`. Every metric includes a
+0–1 score and percentage; aggregate mean, median, standard deviation, minimum,
+and maximum are computed over scored questions. Context precision and recall
+are marked not applicable for the three unanswerable examples that have no
+annotated policy sources; missing retrieved context or a non-finite RAGAS
+result is also reported as not applicable rather than assigned a score.
+Groq 429 rate limits are retried up to four times using the provider's suggested
+delay when available; persistently failed runs can be resumed.
+Generated experiment and log files are ignored by Git.
+
+To continue a cancelled or failed run without repeating completed questions,
+use its experiment ID:
+
+```powershell
+python ragas_evaluation.py --resume RUN_ID
+```
+
+Replace `RUN_ID` with the experiment directory name. Resume is allowed only
+when the dataset and saved snapshot still match.
 
 ## Running the Application
 
