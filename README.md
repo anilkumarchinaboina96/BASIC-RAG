@@ -90,6 +90,22 @@ python -m streamlit run app.py
 
 Streamlit will print a local URL, usually `http://localhost:8501`.
 
+## LangSmith Tracing
+
+Add these settings to the project’s `.env` to trace agent runs from both
+`main.py` and Streamlit:
+
+```dotenv
+LANGSMITH_TRACING=true
+LANGSMITH_ENDPOINT=https://api.smith.langchain.com
+LANGSMITH_AGENT_ID=rag-agent
+LANGSMITH_AGENT_ENVIRONMENT=local
+LANGSMITH_API_KEY=your_langsmith_api_key_here
+```
+
+Use a key for the workspace that has agent addressing enabled and contains
+the `rag-agent` agent with a `local` environment.
+
 ## Running the Application
 
 `main.py` builds the HR assistant, processes the text files in `data/`,

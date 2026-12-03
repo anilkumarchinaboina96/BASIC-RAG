@@ -3,6 +3,7 @@ python-dotenv
 langchain
 langchain-core
 langchain-community
+langsmith>=0.16.3
 
 #llm providers
 langchain-groq
