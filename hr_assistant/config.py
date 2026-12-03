@@ -31,7 +31,7 @@ CHUNK_OVERLAP = 20
 AGENT_MAX_ITERATIONS = 3
 
 # maximum number of tokens for the LLM output
-LLM_MAX_OUTPUT_TOKENS = 1024
+LLM_MAX_OUTPUT_TOKENS = 800
 
 # temperature for the LLM output
 LLM_TEMPERATURE = 0.7
